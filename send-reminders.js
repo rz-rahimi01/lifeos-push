@@ -34,7 +34,7 @@ function advance(dtStr, repeat) {
       r.pushedFor = r.datetime;
       if (r.repeat && r.repeat !== "none") { r.datetime = advance(r.datetime, r.repeat); r.fired = false; }
       else { r.done = true; r.fired = true; }
-      changed = true; console.log("Sent:", r.title);
+      changed = true; console.log("Sent one reminder");
     }
     if (changed) await diaryRef.set({ ...data, updatedAt: new Date().toISOString() });
   }
